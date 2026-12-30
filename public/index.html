@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/styles.css?v=3" />
 </head>
 <body>
   <header class="site-header">
@@ -44,7 +44,8 @@
           or join our closed testing crew for early Google Play builds.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="/play.html?game=crease-lightning">Play Crease Lightning Now</a>
+          <a class="btn btn-primary" href="/play.html?game=timberland-rumble">Play Timberland Rumble</a>
+          <a class="btn btn-primary" href="/play.html?game=crease-lightning">Play Crease Lightning</a>
           <a class="btn btn-secondary" href="#apps">Browse Apps</a>
           <a class="btn btn-secondary" href="#testers">Join Android Testing</a>
         </div>
@@ -85,12 +86,12 @@
       </div>
     </section>
 
-    <section class="section" id="apps">
+    <section class="section" id="apps" style="border-top: 1px solid var(--border); background: rgba(15, 23, 42, 0.35);">
       <div class="container">
         <div class="section-header">
           <div>
-            <h2>Apps</h2>
-            <p>Everyday utilities, widgets, family tools, media, and music apps built for Android.</p>
+            <h2>Apps &amp; Utilities</h2>
+            <p>Non-game Android apps — widgets, family tools, media players, and music utilities.</p>
           </div>
         </div>
 
@@ -191,8 +192,8 @@
     </div>
   </footer>
 
-  <script src="/games-config.js"></script>
-  <script src="/app.js"></script>
+  <script src="/games-config.js?v=3"></script>
+  <script src="/app.js?v=3"></script>
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>

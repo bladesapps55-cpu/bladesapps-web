@@ -63,17 +63,17 @@ window.BLADES_CONFIG = {
     {
       id: "timberland-rumble",
       title: "Timberland Rumble",
-      tagline: "Action-packed woodland rumble",
+      tagline: "Action-packed woodland platformer",
       description:
-        "Join the early closed testing crew for Timberland Rumble on Android and help shape gameplay, balance, and polish before launch.",
-      category: "Action Arcade",
+        "Run, jump, and rumble through the canopy, rapids, mines, and sawmill. Play right now in your iPhone or desktop browser, or join the Android closed test.",
+      category: "Action Platformer",
       accent: "#22c55e",
-      badge: "Android Closed Test",
-      platforms: ["Android Beta"],
-      webUrl: "",
+      badge: "Playable Online",
+      platforms: ["iPhone / Web", "Android Beta"],
+      webUrl: "/games/timberland-rumble/index.html",
       playOptInUrl: "",
       packageId: "",
-      controls: "Mobile touch controls.",
+      controls: "Touch controls on iPhone/mobile; keyboard controls on desktop.",
       featured: true
     }
   ],
