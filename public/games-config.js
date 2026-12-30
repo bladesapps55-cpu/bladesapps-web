@@ -1,11 +1,11 @@
 /**
- * Blades Apps — Central Game & Site Configuration
+ * Blades Apps — Central Games, Apps & Site Configuration
  *
  * Edit this file to:
- *  1. Add new HTML5/iPhone web games (drop files into public/games/<slug>/ and add an entry below)
- *  2. Update Google Play Closed Testing opt-in URLs & Google Group link
- *  3. Enable Google AdSense by setting adsensePublisherId (e.g. "ca-pub-1234567890123456")
- *  4. Enable Firestore tester signups by filling in firebaseConfig
+ *  1. Add new HTML5/iPhone web games (drop files into public/games/<slug>/ and add to `games`)
+ *  2. Add or update Android apps in `apps`
+ *  3. Update Google Play Closed Testing opt-in URLs & Google Group link
+ *  4. Enable Google AdSense by setting adsensePublisherId (e.g. "ca-pub-1234567890123456")
  */
 window.BLADES_CONFIG = {
   studioName: "Blades Apps",
@@ -19,7 +19,7 @@ window.BLADES_CONFIG = {
   // Also update public/ads.txt with the same publisher ID.
   adsensePublisherId: "",
 
-  // Firebase Web SDK config (auto-populated during setup for Firestore tester signups)
+  // Firebase Web SDK config (wired to bladesapps-games Firestore)
   firebaseConfig: {
     projectId: "bladesapps-games",
     appId: "1:590939610268:web:c00a2f50e941c5183e6159",
@@ -34,7 +34,7 @@ window.BLADES_CONFIG = {
       tagline: "Fast-paced arcade box lacrosse",
       description:
         "Hit the turf in fast-paced arcade box lacrosse. Play right now in your iPhone or desktop browser, or join the Android closed test.",
-      genre: "Arcade Sports",
+      category: "Arcade Sports",
       accent: "#38bdf8",
       badge: "Playable Online",
       platforms: ["iPhone / Web", "Android Beta"],
@@ -50,7 +50,7 @@ window.BLADES_CONFIG = {
       tagline: "Stack glass & light from the sea floor to orbit",
       description:
         "Drop glowing glass slabs with razor precision across six sky layers — from the Shallows and Golden Hour to Aurora and Orbit.",
-      genre: "Arcade Precision",
+      category: "Arcade Precision",
       accent: "#f59e0b",
       badge: "Android Closed Test",
       platforms: ["Android Beta"],
@@ -66,7 +66,7 @@ window.BLADES_CONFIG = {
       tagline: "Action-packed woodland rumble",
       description:
         "Join the early closed testing crew for Timberland Rumble on Android and help shape gameplay, balance, and polish before launch.",
-      genre: "Action Arcade",
+      category: "Action Arcade",
       accent: "#22c55e",
       badge: "Android Closed Test",
       platforms: ["Android Beta"],
@@ -75,37 +75,106 @@ window.BLADES_CONFIG = {
       packageId: "",
       controls: "Mobile touch controls.",
       featured: true
-    },
+    }
+  ],
+
+  apps: [
     {
       id: "skyflip",
       title: "SkyFlip",
-      tagline: "High-flying arcade flip action",
+      tagline: "Flip clock & live weather widgets",
       description:
-        "Nail flips, chain combos, and chase new high scores in SkyFlip. Sign up below to get early Android closed-test builds.",
-      genre: "Arcade",
-      accent: "#a855f7",
-      badge: "Android Closed Test",
+        "Classic flip clock paired with live weather right on your Android home screen and lock screen — with big, slim, and date layouts.",
+      category: "Widgets & Weather",
+      accent: "#0ea5e9",
+      badge: "Android App",
       platforms: ["Android Beta"],
-      webUrl: "",
       playOptInUrl: "",
       packageId: "com.bladesapps.skyflip",
-      controls: "Tap & hold controls.",
       featured: false
     },
     {
       id: "tilefront",
       title: "Tilefront",
-      tagline: "Tactical tile battleground",
+      tagline: "Clean tile-based Android experience",
       description:
-        "Outsmart the board in Tilefront, a crisp strategy puzzle game built for quick mobile sessions. Open for Android closed testers.",
-      genre: "Strategy Puzzle",
+        "A fast, clean tile-driven Android app built for quick everyday access. Open for Android closed testers.",
+      category: "Productivity",
       accent: "#f43f5e",
-      badge: "Android Closed Test",
+      badge: "Android App",
       platforms: ["Android Beta"],
-      webUrl: "",
       playOptInUrl: "",
       packageId: "com.bladesapps.tilefront",
-      controls: "Tap & drag tiles.",
+      featured: false
+    },
+    {
+      id: "familycart",
+      title: "FamilyCart",
+      tagline: "Shared family grocery & shopping lists",
+      description:
+        "Keep the whole household in sync with shared shopping lists that update in real time across everyone's phone.",
+      category: "Lifestyle",
+      accent: "#10b981",
+      badge: "Android App",
+      platforms: ["Android Beta"],
+      playOptInUrl: "",
+      packageId: "",
+      featured: false
+    },
+    {
+      id: "skifamily",
+      title: "SkiFamily",
+      tagline: "Stay connected on the ski hill",
+      description:
+        "Live family location sharing and quick mountain check-ins designed for ski days together.",
+      category: "Outdoors & Travel",
+      accent: "#6366f1",
+      badge: "Android App",
+      platforms: ["Android Beta"],
+      playOptInUrl: "",
+      packageId: "",
+      featured: false
+    },
+    {
+      id: "marquee",
+      title: "Marquee",
+      tagline: "Sleek media & episode player",
+      description:
+        "Smooth video playback with smart next-episode controls, skip buttons, and add-on support.",
+      category: "Media & Video",
+      accent: "#ec4899",
+      badge: "Android App",
+      platforms: ["Android Beta"],
+      playOptInUrl: "",
+      packageId: "",
+      featured: false
+    },
+    {
+      id: "lucidpro",
+      title: "LucidPro",
+      tagline: "Mobile jam studio & audio workstation",
+      description:
+        "Import sounds, layer tracks, and jam straight from your Android device with fast shortcuts.",
+      category: "Music & Audio",
+      accent: "#a855f7",
+      badge: "Android App",
+      platforms: ["Android Beta"],
+      playOptInUrl: "",
+      packageId: "",
+      featured: false
+    },
+    {
+      id: "lucent",
+      title: "Lucent",
+      tagline: "Minimalist Android utility",
+      description:
+        "A lightweight, thoughtfully crafted Android app from Blades Apps. Join the closed test to try early builds.",
+      category: "Utility",
+      accent: "#14b8a6",
+      badge: "Android App",
+      platforms: ["Android Beta"],
+      playOptInUrl: "",
+      packageId: "",
       featured: false
     }
   ]

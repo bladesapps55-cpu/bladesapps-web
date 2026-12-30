@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Blades Apps — Play Online on iPhone &amp; Join Android Closed Tests</title>
-  <meta name="description" content="Play Blades Apps arcade games online on iPhone and desktop browsers, or join Android closed testing for Strata, Timberland Rumble, Crease Lightning, SkyFlip, and Tilefront." />
+  <title>Blades Apps — Indie Games &amp; Everyday Android Apps</title>
+  <meta name="description" content="Play Blades Apps games online on iPhone and desktop browsers, explore our Android apps, or join Android closed testing." />
   <meta name="theme-color" content="#080c15" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -26,6 +26,7 @@
       </a>
       <nav class="nav-links">
         <a href="#games">Games</a>
+        <a href="#apps">Apps</a>
         <a href="#testers">Android Testers</a>
         <a href="/about.html">About</a>
         <a href="/contact.html">Contact</a>
@@ -36,15 +37,16 @@
   <main>
     <section class="hero">
       <div class="container">
-        <div class="hero-pill">iPhone Web Arcade &amp; Android Closed Testing Hub</div>
-        <h1>Indie arcade games built to play <span>anywhere</span>.</h1>
+        <div class="hero-pill">iPhone Web Games &bull; Android Games &amp; Apps &bull; Closed Testing</div>
+        <h1>Indie games &amp; everyday apps built to run <span>anywhere</span>.</h1>
         <p>
-          Jump straight into HTML5 games right from iPhone Safari or desktop, or join our Android
-          closed testing crew to get early Google Play builds of Strata, Timberland Rumble, and more.
+          Jump straight into HTML5 games on iPhone Safari or desktop, explore our Android apps,
+          or join our closed testing crew for early Google Play builds.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="/play.html?game=crease-lightning">Play Crease Lightning Now</a>
-          <a class="btn btn-secondary" href="#testers">Become an Android Tester</a>
+          <a class="btn btn-secondary" href="#apps">Browse Apps</a>
+          <a class="btn btn-secondary" href="#testers">Join Android Testing</a>
         </div>
       </div>
     </section>
@@ -58,7 +60,7 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <h2>Games &amp; Active Betas</h2>
+            <h2>Games</h2>
             <p>Play browser-ready games on iPhone right now, or hop into Android closed testing.</p>
           </div>
           <div class="filter-bar" role="tablist" aria-label="Filter games">
@@ -83,12 +85,25 @@
       </div>
     </section>
 
+    <section class="section" id="apps">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Apps</h2>
+            <p>Everyday utilities, widgets, family tools, media, and music apps built for Android.</p>
+          </div>
+        </div>
+
+        <div class="games-grid" id="apps-grid"></div>
+      </div>
+    </section>
+
     <section class="section" id="testers">
       <div class="container">
         <div class="section-header">
           <div>
             <h2>Join Android Closed Testing</h2>
-            <p>Help test upcoming Blades Apps releases on Google Play before public launch.</p>
+            <p>Help test upcoming Blades Apps games and apps on Google Play before public launch.</p>
           </div>
         </div>
 
@@ -98,7 +113,7 @@
             <ol class="steps-list">
               <li>
                 <span class="step-num">1</span>
-                <span>Enter the <strong>Gmail / Google account</strong> you use on Google Play and pick the games you want to try.</span>
+                <span>Enter the <strong>Gmail / Google account</strong> you use on Google Play and pick the games or apps you want to try.</span>
               </li>
               <li>
                 <span class="step-num">2</span>
@@ -143,8 +158,13 @@
             </div>
 
             <div class="field">
-              <label>Games You Want to Test *</label>
+              <label>Games to Test</label>
               <div class="checkbox-grid" id="tester-game-checks"></div>
+            </div>
+
+            <div class="field">
+              <label>Apps to Test</label>
+              <div class="checkbox-grid" id="tester-app-checks"></div>
             </div>
 
             <button class="btn btn-primary" type="submit">Request Closed Testing Access</button>

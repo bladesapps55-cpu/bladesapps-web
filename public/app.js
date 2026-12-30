@@ -1,13 +1,13 @@
 (function () {
-  const cfg = window.BLADES_CONFIG || { games: [] };
+  const cfg = window.BLADES_CONFIG || { games: [], apps: [] };
   const games = cfg.games || [];
+  const apps = cfg.apps || [];
 
   // Load Google AdSense automatically once adsensePublisherId is set
   function initAdSense() {
     const pubId = (cfg.adsensePublisherId || "").trim();
     const slots = document.querySelectorAll(".ad-slot");
     if (!pubId) {
-      // Hide empty placeholder banners cleanly until AdSense is configured
       slots.forEach((el) => el.classList.add("ad-hidden"));
       return;
     }
@@ -39,67 +39,77 @@
     });
   }
 
-  // Render Games Grid on Home Page
+  function buildCardHtml(item) {
+    const bannerStyle = `background: linear-gradient(135deg, ${item.accent}cc, #0f172a 90%);`;
+    const tags = (item.platforms || [])
+      .map((p) => `<span class="tag">${escapeHtml(p)}</span>`)
+      .join("");
+
+    const playBtn = item.webUrl
+      ? `<a class="btn btn-primary btn-sm" href="/play.html?game=${encodeURIComponent(item.id)}">Play Online (iPhone / Web)</a>`
+      : "";
+
+    const androidBtn = item.playOptInUrl
+      ? `<a class="btn btn-secondary btn-sm" href="${escapeAttr(item.playOptInUrl)}" target="_blank" rel="noopener">Android Opt-In</a>`
+      : `<a class="btn btn-secondary btn-sm" href="#testers" data-select-item="${escapeAttr(item.id)}">Join Android Beta</a>`;
+
+    return `
+      <article class="game-card">
+        <div class="game-banner" style="${bannerStyle}">
+          <span class="game-badge">${escapeHtml(item.badge)}</span>
+          <span class="game-genre">${escapeHtml(item.category || "")}</span>
+        </div>
+        <div class="game-body">
+          <h3>${escapeHtml(item.title)}</h3>
+          <div class="game-tagline">${escapeHtml(item.tagline)}</div>
+          <p class="game-desc">${escapeHtml(item.description)}</p>
+          <div class="platform-tags">${tags}</div>
+          <div class="game-actions">
+            ${playBtn}
+            ${androidBtn}
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function bindBetaSelectButtons(root) {
+    if (!root) return;
+    root.querySelectorAll("[data-select-item]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-select-item");
+        const checkbox = document.querySelector(
+          `input[name="tester-games"][value="${CSS.escape(id)}"]`
+        );
+        if (checkbox) checkbox.checked = true;
+      });
+    });
+  }
+
+  // Render Games Grid
   function renderGames(filter) {
     const grid = document.getElementById("games-grid");
     if (!grid) return;
 
     const filtered = games.filter((g) => {
       if (filter === "web") return Boolean(g.webUrl);
-      if (filter === "android") return g.platforms.some((p) => p.toLowerCase().includes("android"));
+      if (filter === "android") return (g.platforms || []).some((p) => p.toLowerCase().includes("android"));
       return true;
     });
 
-    grid.innerHTML = filtered
-      .map((game) => {
-        const bannerStyle = `background: linear-gradient(135deg, ${game.accent}cc, #0f172a 90%);`;
-        const tags = (game.platforms || [])
-          .map((p) => `<span class="tag">${escapeHtml(p)}</span>`)
-          .join("");
-
-        const playBtn = game.webUrl
-          ? `<a class="btn btn-primary btn-sm" href="/play.html?game=${encodeURIComponent(game.id)}">Play Online (iPhone / Web)</a>`
-          : "";
-
-        let androidBtn = "";
-        if (game.playOptInUrl) {
-          androidBtn = `<a class="btn btn-secondary btn-sm" href="${escapeAttr(game.playOptInUrl)}" target="_blank" rel="noopener">Android Opt-In</a>`;
-        } else {
-          androidBtn = `<a class="btn btn-secondary btn-sm" href="#testers" data-select-game="${escapeAttr(game.id)}">Join Android Beta</a>`;
-        }
-
-        return `
-          <article class="game-card">
-            <div class="game-banner" style="${bannerStyle}">
-              <span class="game-badge">${escapeHtml(game.badge)}</span>
-              <span class="game-genre">${escapeHtml(game.genre)}</span>
-            </div>
-            <div class="game-body">
-              <h3>${escapeHtml(game.title)}</h3>
-              <div class="game-tagline">${escapeHtml(game.tagline)}</div>
-              <p class="game-desc">${escapeHtml(game.description)}</p>
-              <div class="platform-tags">${tags}</div>
-              <div class="game-actions">
-                ${playBtn}
-                ${androidBtn}
-              </div>
-            </div>
-          </article>
-        `;
-      })
-      .join("");
-
-    // Pre-check game when clicking "Join Android Beta" on a specific card
-    grid.querySelectorAll("[data-select-game]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const id = btn.getAttribute("data-select-game");
-        const checkbox = document.querySelector(`input[name="tester-games"][value="${CSS.escape(id)}"]`);
-        if (checkbox) checkbox.checked = true;
-      });
-    });
+    grid.innerHTML = filtered.map(buildCardHtml).join("");
+    bindBetaSelectButtons(grid);
   }
 
-  // Filter buttons
+  // Render General Apps Grid
+  function renderApps() {
+    const grid = document.getElementById("apps-grid");
+    if (!grid) return;
+    grid.innerHTML = apps.map(buildCardHtml).join("");
+    bindBetaSelectButtons(grid);
+  }
+
+  // Filter buttons for Games
   function initFilters() {
     const buttons = document.querySelectorAll(".filter-btn");
     if (!buttons.length) return;
@@ -112,9 +122,10 @@
     });
   }
 
-  // Populate Android Closed Tester Checkboxes & Group Button
+  // Populate Android Closed Tester Checkboxes (Games + Apps)
   function initTesterForm() {
-    const boxWrap = document.getElementById("tester-game-checks");
+    const gamesBoxWrap = document.getElementById("tester-game-checks");
+    const appsBoxWrap = document.getElementById("tester-app-checks");
     const groupBtn = document.getElementById("google-group-btn");
     const form = document.getElementById("tester-form");
     const statusEl = document.getElementById("tester-status");
@@ -128,18 +139,20 @@
       }
     }
 
-    if (boxWrap) {
-      boxWrap.innerHTML = games
+    const renderChecks = (list) =>
+      list
         .map(
-          (g) => `
+          (item) => `
           <label class="check-pill">
-            <input type="checkbox" name="tester-games" value="${escapeAttr(g.id)}" ${g.featured ? "checked" : ""} />
-            <span>${escapeHtml(g.title)}</span>
+            <input type="checkbox" name="tester-games" value="${escapeAttr(item.id)}" ${item.featured ? "checked" : ""} />
+            <span>${escapeHtml(item.title)}</span>
           </label>
         `
         )
         .join("");
-    }
+
+    if (gamesBoxWrap) gamesBoxWrap.innerHTML = renderChecks(games);
+    if (appsBoxWrap) appsBoxWrap.innerHTML = renderChecks(apps);
 
     if (!form) return;
 
@@ -156,7 +169,7 @@
         return;
       }
       if (!selected.length) {
-        showStatus(statusEl, "err", "Pick at least one game to test.");
+        showStatus(statusEl, "err", "Pick at least one game or app to test.");
         return;
       }
 
@@ -169,7 +182,7 @@
           await saveTesterToFirestore(cfg.firebaseConfig, {
             email,
             name,
-            games: selected
+            games: selected.slice(0, 10)
           });
           showStatus(
             statusEl,
@@ -178,10 +191,9 @@
           );
           form.reset();
         } else {
-          // Fallback to mailto if Firestore web config is not enabled yet
           const subject = encodeURIComponent("Android Closed Tester Signup — Blades Apps");
           const body = encodeURIComponent(
-            `Google Play Email: ${email}\nName: ${name || "(not provided)"}\nGames: ${selected.join(", ")}\n`
+            `Google Play Email: ${email}\nName: ${name || "(not provided)"}\nSelected: ${selected.join(", ")}\n`
           );
           window.location.href = `mailto:${cfg.contactEmail}?subject=${subject}&body=${body}`;
           showStatus(
@@ -204,7 +216,6 @@
     });
   }
 
-  // Lightweight Firestore REST write (no heavy SDK bundle needed on page load)
   async function saveTesterToFirestore(fbConfig, payload) {
     const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(
       fbConfig.projectId
@@ -287,6 +298,7 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     renderGames("all");
+    renderApps();
     initFilters();
     initTesterForm();
     initPlayerPage();
