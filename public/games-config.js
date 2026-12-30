@@ -49,15 +49,15 @@ window.BLADES_CONFIG = {
       title: "Strata",
       tagline: "Stack glass & light from the sea floor to orbit",
       description:
-        "Drop glowing glass slabs with razor precision across six sky layers — from the Shallows and Golden Hour to Aurora and Orbit.",
+        "Drop glowing glass slabs with razor precision across six sky layers — from the Shallows and Golden Hour to Aurora and Orbit. Play online or join the Android closed test.",
       category: "Arcade Precision",
       accent: "#f59e0b",
-      badge: "Android Closed Test",
-      platforms: ["Android Beta"],
-      webUrl: "",
+      badge: "Playable Online",
+      platforms: ["iPhone / Web", "Android Beta"],
+      webUrl: "/games/strata/index.html",
       playOptInUrl: "",
       packageId: "com.stratagame.strata",
-      controls: "One-tap precision timing.",
+      controls: "Tap anywhere on iPhone/mobile or click / Spacebar on desktop.",
       featured: true
     },
     {

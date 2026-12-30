@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Strata — Stack Glass &amp; Light</title>
+    <meta name="description" content="Stack glass and light from the sea floor to orbit, or build iconic world landmarks piece by piece in 3D." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <canvas id="gl"></canvas>
+
+    <!-- HUD -->
+    <div id="hud" class="layer hidden">
+        <button id="hud-back" class="icon-btn" title="Menu (Esc)" aria-label="Back to menu">✕</button>
+        <div class="hud-top">
+            <div id="score-label" class="score">0</div>
+            <div id="sub-label" class="sub"></div>
+            <div id="tour-bar-track" class="bar-track hidden">
+                <div id="tour-bar-fill" class="bar-fill"></div>
+            </div>
+            <div id="bonus-label" class="bonus"></div>
+            <div id="toast-label" class="toast"></div>
+            <div id="layer-label" class="layer-banner"></div>
+        </div>
+        <div id="fact-label" class="fact-card"></div>
+        <div id="hint-label" class="hint"></div>
+    </div>
+
+    <!-- Main Menu -->
+    <div id="menu" class="layer screen-menu hidden">
+        <div class="menu-header">
+            <h1 class="title">Strata</h1>
+            <p class="tagline">Stack glass and light<br />from the sea floor to orbit</p>
+            <div id="menu-best" class="gold-meta"></div>
+        </div>
+        <div class="menu-actions">
+            <button id="btn-tour" class="btn primary">World Tour</button>
+            <button id="btn-endless" class="btn">Endless climb</button>
+            <button id="btn-daily" class="btn">Daily tower</button>
+            <div class="btn-row">
+                <button id="btn-records" class="btn small">Records</button>
+                <button id="btn-settings" class="btn small">Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- World Tour List -->
+    <div id="tour-map" class="layer modal-overlay hidden">
+        <div class="panel scroll-panel">
+            <h2 class="panel-title">World Tour</h2>
+            <p class="panel-sub">Build each landmark piece by piece.<br />Line every piece up for up to 3 stars.</p>
+            <div id="tour-summary" class="gold-meta"></div>
+            <div class="bar-track wide"><div id="tour-total-fill" class="bar-fill"></div></div>
+            <div id="tour-list" class="tour-list"></div>
+            <button id="btn-tour-back" class="btn" style="margin-top: 18px;">Back</button>
+        </div>
+    </div>
+
+    <!-- Endless / Tour Failed Results -->
+    <div id="results" class="layer modal-overlay hidden">
+        <div id="results-box" class="panel"></div>
+    </div>
+
+    <!-- World Tour Complete (pinned bottom so 3D building spins above) -->
+    <div id="tour-done" class="layer showcase-overlay hidden">
+        <div class="spin-hint">Drag to spin · Scroll or pinch to zoom</div>
+        <div id="tour-done-box" class="panel bottom-panel"></div>
+    </div>
+
+    <!-- Landmark 3D Viewer -->
+    <div id="viewer" class="layer showcase-overlay hidden">
+        <div class="viewer-head">
+            <h2 id="viewer-title" class="viewer-title"></h2>
+            <div id="viewer-sub" class="gold-meta"></div>
+            <div class="pill-row">
+                <button id="btn-view-mine" class="btn small">My build</button>
+                <button id="btn-view-replica" class="btn small primary">Full replica</button>
+            </div>
+        </div>
+        <div class="viewer-foot">
+            <div id="viewer-card" class="info-card"></div>
+            <div class="pill-row" style="margin-top: 12px;">
+                <button id="btn-viewer-toggle" class="btn small">Hide info</button>
+                <button id="btn-viewer-back" class="btn small">Back</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Records -->
+    <div id="records" class="layer modal-overlay hidden">
+        <div id="records-box" class="panel scroll-panel"></div>
+    </div>
+
+    <!-- Settings -->
+    <div id="settings" class="layer modal-overlay hidden">
+        <div class="panel">
+            <h2 class="panel-title">Settings</h2>
+            <label class="toggle-row">
+                <span>Sound effects</span>
+                <input type="checkbox" id="opt-sound" checked />
+            </label>
+            <label class="toggle-row">
+                <span>Ambient music</span>
+                <input type="checkbox" id="opt-music" checked />
+            </label>
+            <button id="btn-settings-back" class="btn" style="margin-top: 22px;">Back</button>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
