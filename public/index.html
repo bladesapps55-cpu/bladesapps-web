@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Blades Apps — Play Online on iPhone &amp; Join Android Closed Tests</title>
+  <meta name="description" content="Play Blades Apps arcade games online on iPhone and desktop browsers, or join Android closed testing for Strata, Timberland Rumble, Crease Lightning, SkyFlip, and Tilefront." />
+  <meta name="theme-color" content="#080c15" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Blades Apps" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">B</span>
+        <span>Blades Apps</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#games">Games</a>
+        <a href="#testers">Android Testers</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-pill">iPhone Web Arcade &amp; Android Closed Testing Hub</div>
+        <h1>Indie arcade games built to play <span>anywhere</span>.</h1>
+        <p>
+          Jump straight into HTML5 games right from iPhone Safari or desktop, or join our Android
+          closed testing crew to get early Google Play builds of Strata, Timberland Rumble, and more.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/play.html?game=crease-lightning">Play Crease Lightning Now</a>
+          <a class="btn btn-secondary" href="#testers">Become an Android Tester</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Google AdSense Responsive Banner (auto-activates when adsensePublisherId is set) -->
+    <div class="container">
+      <div class="ad-slot ad-hidden" data-ad-slot=""></div>
+    </div>
+
+    <section class="section" id="games">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Games &amp; Active Betas</h2>
+            <p>Play browser-ready games on iPhone right now, or hop into Android closed testing.</p>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter games">
+            <button class="filter-btn active" data-filter="all" type="button">All Games</button>
+            <button class="filter-btn" data-filter="web" type="button">Playable on iPhone / Web</button>
+            <button class="filter-btn" data-filter="android" type="button">Android Closed Tests</button>
+          </div>
+        </div>
+
+        <div class="games-grid" id="games-grid"></div>
+
+        <div class="ios-banner">
+          <div>
+            <strong>Playing on iPhone?</strong>
+            <p>
+              Tap the <strong>Share</strong> icon in Safari and choose <strong>Add to Home Screen</strong>
+              to launch Blades Apps games full-screen like an app — no App Store download required.
+            </p>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="/play.html?game=crease-lightning">Launch Web Player</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="testers">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Join Android Closed Testing</h2>
+            <p>Help test upcoming Blades Apps releases on Google Play before public launch.</p>
+          </div>
+        </div>
+
+        <div class="tester-panel">
+          <div>
+            <h3>How Closed Testing Works</h3>
+            <ol class="steps-list">
+              <li>
+                <span class="step-num">1</span>
+                <span>Enter the <strong>Gmail / Google account</strong> you use on Google Play and pick the games you want to try.</span>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <span>We add your email to our Google Play Closed Testing list (or you can join our tester Google Group instantly).</span>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <span>Open the Google Play opt-in link on your Android device, install the beta, and keep it installed during the test window.</span>
+              </li>
+            </ol>
+            <div style="margin-top: 20px;">
+              <a id="google-group-btn" class="btn btn-secondary" href="#" target="_blank" rel="noopener">
+                Join Blades Apps Tester Google Group
+              </a>
+            </div>
+          </div>
+
+          <form class="form-stack" id="tester-form" novalidate>
+            <div class="field">
+              <label for="tester-email">Google Play Email (Gmail) *</label>
+              <input
+                class="input"
+                id="tester-email"
+                name="email"
+                type="email"
+                required
+                autocomplete="email"
+                placeholder="you@gmail.com"
+              />
+            </div>
+
+            <div class="field">
+              <label for="tester-name">Name or Handle (Optional)</label>
+              <input
+                class="input"
+                id="tester-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                placeholder="Alex"
+              />
+            </div>
+
+            <div class="field">
+              <label>Games You Want to Test *</label>
+              <div class="checkbox-grid" id="tester-game-checks"></div>
+            </div>
+
+            <button class="btn btn-primary" type="submit">Request Closed Testing Access</button>
+            <div class="form-status" id="tester-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Secondary AdSense Unit -->
+    <div class="container">
+      <div class="ad-slot ad-hidden" data-ad-slot=""></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; <span id="year">2026</span> Blades Apps. Built for Android &amp; Web.</div>
+      <div class="footer-links">
+        <a href="/about.html">About</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/games-config.js"></script>
+  <script src="/app.js"></script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "Blades Apps Games",
+  "short_name": "Blades Apps",
+  "description": "Play Blades Apps HTML5 games on iPhone and desktop, or join Android closed testing.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080c15",
+  "theme_color": "#080c15",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

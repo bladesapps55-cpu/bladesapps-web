@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Play Online — Blades Apps</title>
+  <meta name="theme-color" content="#080c15" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="player-shell">
+  <header class="player-topbar">
+    <a class="btn btn-secondary btn-sm" href="/">&larr; All Games</a>
+    <strong id="player-title">Loading Game...</strong>
+    <button class="btn btn-secondary btn-sm" id="fullscreen-btn" type="button">Fullscreen</button>
+  </header>
+
+  <div class="player-frame-wrap" id="player-frame-wrap">
+    <iframe
+      id="game-frame"
+      class="player-frame"
+      title="Blades Apps Online Game"
+      allow="autoplay; fullscreen; gamepad; clipboard-read; clipboard-write"
+      allowfullscreen
+    ></iframe>
+  </div>
+
+  <section class="section" style="padding: 20px 0;">
+    <div class="container">
+      <p id="player-controls" style="color: var(--text-muted); font-size: 0.9rem; text-align: center;"></p>
+      <div class="ad-slot ad-hidden" data-ad-slot=""></div>
+    </div>
+  </section>
+
+  <script src="/games-config.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

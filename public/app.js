@@ -1,0 +1,295 @@
+(function () {
+  const cfg = window.BLADES_CONFIG || { games: [] };
+  const games = cfg.games || [];
+
+  // Load Google AdSense automatically once adsensePublisherId is set
+  function initAdSense() {
+    const pubId = (cfg.adsensePublisherId || "").trim();
+    const slots = document.querySelectorAll(".ad-slot");
+    if (!pubId) {
+      // Hide empty placeholder banners cleanly until AdSense is configured
+      slots.forEach((el) => el.classList.add("ad-hidden"));
+      return;
+    }
+
+    const script = document.createElement("script");
+    script.async = true;
+    script.src =
+      "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" +
+      encodeURIComponent(pubId);
+    script.crossOrigin = "anonymous";
+    document.head.appendChild(script);
+
+    slots.forEach((slot) => {
+      slot.classList.remove("ad-hidden");
+      const slotId = slot.getAttribute("data-ad-slot") || "";
+      slot.innerHTML = "";
+      const ins = document.createElement("ins");
+      ins.className = "adsbygoogle";
+      ins.style.display = "block";
+      ins.style.width = "100%";
+      ins.setAttribute("data-ad-client", pubId);
+      if (slotId) ins.setAttribute("data-ad-slot", slotId);
+      ins.setAttribute("data-ad-format", "auto");
+      ins.setAttribute("data-full-width-responsive", "true");
+      slot.appendChild(ins);
+      try {
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      } catch (_) {}
+    });
+  }
+
+  // Render Games Grid on Home Page
+  function renderGames(filter) {
+    const grid = document.getElementById("games-grid");
+    if (!grid) return;
+
+    const filtered = games.filter((g) => {
+      if (filter === "web") return Boolean(g.webUrl);
+      if (filter === "android") return g.platforms.some((p) => p.toLowerCase().includes("android"));
+      return true;
+    });
+
+    grid.innerHTML = filtered
+      .map((game) => {
+        const bannerStyle = `background: linear-gradient(135deg, ${game.accent}cc, #0f172a 90%);`;
+        const tags = (game.platforms || [])
+          .map((p) => `<span class="tag">${escapeHtml(p)}</span>`)
+          .join("");
+
+        const playBtn = game.webUrl
+          ? `<a class="btn btn-primary btn-sm" href="/play.html?game=${encodeURIComponent(game.id)}">Play Online (iPhone / Web)</a>`
+          : "";
+
+        let androidBtn = "";
+        if (game.playOptInUrl) {
+          androidBtn = `<a class="btn btn-secondary btn-sm" href="${escapeAttr(game.playOptInUrl)}" target="_blank" rel="noopener">Android Opt-In</a>`;
+        } else {
+          androidBtn = `<a class="btn btn-secondary btn-sm" href="#testers" data-select-game="${escapeAttr(game.id)}">Join Android Beta</a>`;
+        }
+
+        return `
+          <article class="game-card">
+            <div class="game-banner" style="${bannerStyle}">
+              <span class="game-badge">${escapeHtml(game.badge)}</span>
+              <span class="game-genre">${escapeHtml(game.genre)}</span>
+            </div>
+            <div class="game-body">
+              <h3>${escapeHtml(game.title)}</h3>
+              <div class="game-tagline">${escapeHtml(game.tagline)}</div>
+              <p class="game-desc">${escapeHtml(game.description)}</p>
+              <div class="platform-tags">${tags}</div>
+              <div class="game-actions">
+                ${playBtn}
+                ${androidBtn}
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+
+    // Pre-check game when clicking "Join Android Beta" on a specific card
+    grid.querySelectorAll("[data-select-game]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-select-game");
+        const checkbox = document.querySelector(`input[name="tester-games"][value="${CSS.escape(id)}"]`);
+        if (checkbox) checkbox.checked = true;
+      });
+    });
+  }
+
+  // Filter buttons
+  function initFilters() {
+    const buttons = document.querySelectorAll(".filter-btn");
+    if (!buttons.length) return;
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderGames(btn.getAttribute("data-filter") || "all");
+      });
+    });
+  }
+
+  // Populate Android Closed Tester Checkboxes & Group Button
+  function initTesterForm() {
+    const boxWrap = document.getElementById("tester-game-checks");
+    const groupBtn = document.getElementById("google-group-btn");
+    const form = document.getElementById("tester-form");
+    const statusEl = document.getElementById("tester-status");
+
+    if (groupBtn) {
+      if (cfg.googleGroupUrl) {
+        groupBtn.href = cfg.googleGroupUrl;
+        groupBtn.style.display = "inline-flex";
+      } else {
+        groupBtn.style.display = "none";
+      }
+    }
+
+    if (boxWrap) {
+      boxWrap.innerHTML = games
+        .map(
+          (g) => `
+          <label class="check-pill">
+            <input type="checkbox" name="tester-games" value="${escapeAttr(g.id)}" ${g.featured ? "checked" : ""} />
+            <span>${escapeHtml(g.title)}</span>
+          </label>
+        `
+        )
+        .join("");
+    }
+
+    if (!form) return;
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = (document.getElementById("tester-email").value || "").trim().toLowerCase();
+      const name = (document.getElementById("tester-name").value || "").trim();
+      const selected = Array.from(form.querySelectorAll('input[name="tester-games"]:checked')).map(
+        (el) => el.value
+      );
+
+      if (!email || !email.includes("@")) {
+        showStatus(statusEl, "err", "Please enter the Google / Gmail address used on your Android phone.");
+        return;
+      }
+      if (!selected.length) {
+        showStatus(statusEl, "err", "Pick at least one game to test.");
+        return;
+      }
+
+      const submitBtn = form.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting...";
+
+      try {
+        if (cfg.firebaseConfig && cfg.firebaseConfig.projectId) {
+          await saveTesterToFirestore(cfg.firebaseConfig, {
+            email,
+            name,
+            games: selected
+          });
+          showStatus(
+            statusEl,
+            "ok",
+            "You're on the list! We'll add your Google account to the closed testing track and send your Play Store opt-in link."
+          );
+          form.reset();
+        } else {
+          // Fallback to mailto if Firestore web config is not enabled yet
+          const subject = encodeURIComponent("Android Closed Tester Signup — Blades Apps");
+          const body = encodeURIComponent(
+            `Google Play Email: ${email}\nName: ${name || "(not provided)"}\nGames: ${selected.join(", ")}\n`
+          );
+          window.location.href = `mailto:${cfg.contactEmail}?subject=${subject}&body=${body}`;
+          showStatus(
+            statusEl,
+            "ok",
+            "Opening your email app to send your tester request to " + cfg.contactEmail + "."
+          );
+        }
+      } catch (err) {
+        console.error("Tester signup error:", err);
+        showStatus(
+          statusEl,
+          "err",
+          "Could not save right now. You can email " + cfg.contactEmail + " directly with your Play Store Gmail."
+        );
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Request Closed Testing Access";
+      }
+    });
+  }
+
+  // Lightweight Firestore REST write (no heavy SDK bundle needed on page load)
+  async function saveTesterToFirestore(fbConfig, payload) {
+    const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(
+      fbConfig.projectId
+    )}/databases/(default)/documents/closed_testers?key=${encodeURIComponent(fbConfig.apiKey)}`;
+
+    const body = {
+      fields: {
+        email: { stringValue: payload.email },
+        name: { stringValue: payload.name || "" },
+        games: {
+          arrayValue: {
+            values: payload.games.map((g) => ({ stringValue: g }))
+          }
+        },
+        createdAt: { timestampValue: new Date().toISOString() },
+        source: { stringValue: "bladesapps-web" }
+      }
+    };
+
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    });
+    if (!res.ok) {
+      throw new Error("Firestore HTTP " + res.status);
+    }
+  }
+
+  // Game Player Page (/play.html?game=<id>)
+  function initPlayerPage() {
+    const frame = document.getElementById("game-frame");
+    if (!frame) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("game") || "crease-lightning";
+    const game = games.find((g) => g.id === id && g.webUrl) || games.find((g) => g.webUrl);
+
+    if (!game) {
+      document.getElementById("player-title").textContent = "Game Not Found";
+      return;
+    }
+
+    document.title = `${game.title} — Play Online | ${cfg.studioName}`;
+    document.getElementById("player-title").textContent = game.title;
+    const controlsEl = document.getElementById("player-controls");
+    if (controlsEl) controlsEl.textContent = game.controls || "";
+    frame.src = game.webUrl;
+
+    const fsBtn = document.getElementById("fullscreen-btn");
+    if (fsBtn) {
+      fsBtn.addEventListener("click", () => {
+        const wrap = document.getElementById("player-frame-wrap");
+        if (wrap.requestFullscreen) {
+          wrap.requestFullscreen();
+        } else if (wrap.webkitRequestFullscreen) {
+          wrap.webkitRequestFullscreen();
+        }
+      });
+    }
+  }
+
+  function showStatus(el, kind, msg) {
+    if (!el) return;
+    el.className = "form-status " + kind;
+    el.textContent = msg;
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function escapeAttr(str) {
+    return escapeHtml(str).replace(/'/g, "&#39;");
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    renderGames("all");
+    initFilters();
+    initTesterForm();
+    initPlayerPage();
+    initAdSense();
+  });
+})();
