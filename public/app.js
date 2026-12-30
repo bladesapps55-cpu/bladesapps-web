@@ -56,12 +56,15 @@
       ? `https://play.google.com/store/apps/details?id=${encodeURIComponent(item.packageId)}`
       : "";
 
+    const isAndroid = (item.platforms || []).some((p) => p.toLowerCase().includes("android"));
     const optInBtn = optInUrl
       ? `<a class="btn btn-secondary btn-sm" href="${escapeAttr(optInUrl)}" target="_blank" rel="noopener">Play Store Opt-In</a>`
       : "";
     const storeBtn = storeUrl
       ? `<a class="btn btn-secondary btn-sm" href="${escapeAttr(storeUrl)}" target="_blank" rel="noopener">Open in Play Store</a>`
-      : `<a class="btn btn-secondary btn-sm" href="#testers" data-select-item="${escapeAttr(item.id)}">Request Beta Access</a>`;
+      : isAndroid
+        ? `<a class="btn btn-secondary btn-sm" href="#testers" data-select-item="${escapeAttr(item.id)}">Request Beta Access</a>`
+        : "";
 
     return `
       <article class="game-card">

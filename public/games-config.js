@@ -31,6 +31,21 @@ window.BLADES_CONFIG = {
 
   games: [
     {
+      id: "chroma-slide",
+      title: "Chroma Slide",
+      tagline: "Tactile color block puzzle",
+      description:
+        "Slide vibrant color blocks to matching gates in a crisp, tactile puzzle game with handcrafted levels, streaks, and smooth iPhone touch play.",
+      category: "Color Puzzle",
+      accent: "#ec4899",
+      badge: "Playable Online",
+      platforms: ["iPhone / Web"],
+      webUrl: "/games/chroma-slide/index.html",
+      packageId: "",
+      controls: "Drag blocks with touch on iPhone/mobile or mouse on desktop.",
+      featured: true
+    },
+    {
       id: "crease-lightning",
       title: "Crease Lightning",
       tagline: "Fast-paced arcade box lacrosse",
