@@ -49,9 +49,19 @@
       ? `<a class="btn btn-primary btn-sm" href="/play.html?game=${encodeURIComponent(item.id)}">Play Online (iPhone / Web)</a>`
       : "";
 
-    const androidBtn = item.playOptInUrl
-      ? `<a class="btn btn-secondary btn-sm" href="${escapeAttr(item.playOptInUrl)}" target="_blank" rel="noopener">Android Opt-In</a>`
-      : `<a class="btn btn-secondary btn-sm" href="#testers" data-select-item="${escapeAttr(item.id)}">Join Android Beta</a>`;
+    const optInUrl =
+      item.playOptInUrl ||
+      (item.packageId ? `https://play.google.com/apps/testing/${encodeURIComponent(item.packageId)}` : "");
+    const storeUrl = item.packageId
+      ? `https://play.google.com/store/apps/details?id=${encodeURIComponent(item.packageId)}`
+      : "";
+
+    const optInBtn = optInUrl
+      ? `<a class="btn btn-secondary btn-sm" href="${escapeAttr(optInUrl)}" target="_blank" rel="noopener">Play Store Opt-In</a>`
+      : "";
+    const storeBtn = storeUrl
+      ? `<a class="btn btn-secondary btn-sm" href="${escapeAttr(storeUrl)}" target="_blank" rel="noopener">Open in Play Store</a>`
+      : `<a class="btn btn-secondary btn-sm" href="#testers" data-select-item="${escapeAttr(item.id)}">Request Beta Access</a>`;
 
     return `
       <article class="game-card">
@@ -66,7 +76,8 @@
           <div class="platform-tags">${tags}</div>
           <div class="game-actions">
             ${playBtn}
-            ${androidBtn}
+            ${optInBtn}
+            ${storeBtn}
           </div>
         </div>
       </article>

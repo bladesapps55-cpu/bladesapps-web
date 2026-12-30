@@ -4,15 +4,17 @@
  * Edit this file to:
  *  1. Add new HTML5/iPhone web games (drop files into public/games/<slug>/ and add to `games`)
  *  2. Add or update Android apps in `apps`
- *  3. Update Google Play Closed Testing opt-in URLs & Google Group link
- *  4. Enable Google AdSense by setting adsensePublisherId (e.g. "ca-pub-1234567890123456")
+ *  3. Paste your Google Group invite URL into `googleGroupUrl` so new testers can self-join
+ *     and immediately access EVERY game & app below via Google Play!
+ *  4. Enable Google AdSense by setting `adsensePublisherId` (e.g. "ca-pub-1234567890123456")
  */
 window.BLADES_CONFIG = {
   studioName: "Blades Apps",
   contactEmail: "bladesapps55@gmail.com",
 
-  // Paste your Google Group invite URL here once created in Google Groups
-  // (Attach the same Google Group to your Google Play Console Closed Testing track)
+  // Paste your Google Group URL here (e.g. "https://groups.google.com/g/bladesapps-testers")
+  // Set the group to "Anyone on the web can join" and attach it to your Closed Testing tracks
+  // so testers get instant access to ALL games & apps with zero manual approval!
   googleGroupUrl: "",
 
   // Paste your Google AdSense Publisher ID when approved (e.g. "ca-pub-1234567890123456")
@@ -33,13 +35,12 @@ window.BLADES_CONFIG = {
       title: "Crease Lightning",
       tagline: "Fast-paced arcade box lacrosse",
       description:
-        "Hit the turf in fast-paced arcade box lacrosse. Play right now in your iPhone or desktop browser, or join the Android closed test.",
+        "Hit the turf in fast-paced arcade box lacrosse. Play right now in your iPhone or desktop browser, or install the Android beta via Google Play.",
       category: "Arcade Sports",
       accent: "#38bdf8",
       badge: "Playable Online",
       platforms: ["iPhone / Web", "Android Beta"],
       webUrl: "/games/crease-lightning/index.html",
-      playOptInUrl: "",
       packageId: "com.creaselightning.game",
       controls: "Touch controls on iPhone/mobile; keyboard or mouse on desktop.",
       featured: true
@@ -49,13 +50,12 @@ window.BLADES_CONFIG = {
       title: "Strata",
       tagline: "Stack glass & light from the sea floor to orbit",
       description:
-        "Drop glowing glass slabs with razor precision across six sky layers — from the Shallows and Golden Hour to Aurora and Orbit. Play online or join the Android closed test.",
+        "Drop glowing glass slabs with razor precision across six sky layers — from the Shallows and Golden Hour to Aurora and Orbit. Play online or install on Android.",
       category: "Arcade Precision",
       accent: "#f59e0b",
       badge: "Playable Online",
       platforms: ["iPhone / Web", "Android Beta"],
       webUrl: "/games/strata/index.html",
-      playOptInUrl: "",
       packageId: "com.stratagame.strata",
       controls: "Tap anywhere on iPhone/mobile or click / Spacebar on desktop.",
       featured: true
@@ -65,14 +65,13 @@ window.BLADES_CONFIG = {
       title: "Timberland Rumble",
       tagline: "Action-packed woodland platformer",
       description:
-        "Run, jump, and rumble through the canopy, rapids, mines, and sawmill. Play right now in your iPhone or desktop browser, or join the Android closed test.",
+        "Run, jump, and rumble through the canopy, rapids, mines, and sawmill. Play right now in your iPhone or desktop browser, or install the Android beta.",
       category: "Action Platformer",
       accent: "#22c55e",
       badge: "Playable Online",
       platforms: ["iPhone / Web", "Android Beta"],
       webUrl: "/games/timberland-rumble/index.html",
-      playOptInUrl: "",
-      packageId: "",
+      packageId: "com.bladesapps.timberlandrumble",
       controls: "Touch controls on iPhone/mobile; keyboard controls on desktop.",
       featured: true
     }
@@ -89,7 +88,6 @@ window.BLADES_CONFIG = {
       accent: "#0ea5e9",
       badge: "Android App",
       platforms: ["Android Beta"],
-      playOptInUrl: "",
       packageId: "com.bladesapps.skyflip",
       featured: false
     },
@@ -98,12 +96,11 @@ window.BLADES_CONFIG = {
       title: "Tilefront",
       tagline: "Clean tile-based Android experience",
       description:
-        "A fast, clean tile-driven Android app built for quick everyday access. Open for Android closed testers.",
+        "A fast, clean tile-driven Android app built for quick everyday access. Available for Android closed testers.",
       category: "Productivity",
       accent: "#f43f5e",
       badge: "Android App",
       platforms: ["Android Beta"],
-      playOptInUrl: "",
       packageId: "com.bladesapps.tilefront",
       featured: false
     },
@@ -117,8 +114,7 @@ window.BLADES_CONFIG = {
       accent: "#10b981",
       badge: "Android App",
       platforms: ["Android Beta"],
-      playOptInUrl: "",
-      packageId: "",
+      packageId: "com.bladesapps.familycart",
       featured: false
     },
     {
@@ -131,8 +127,7 @@ window.BLADES_CONFIG = {
       accent: "#6366f1",
       badge: "Android App",
       platforms: ["Android Beta"],
-      playOptInUrl: "",
-      packageId: "",
+      packageId: "com.skifamily.app",
       featured: false
     },
     {
@@ -145,8 +140,7 @@ window.BLADES_CONFIG = {
       accent: "#ec4899",
       badge: "Android App",
       platforms: ["Android Beta"],
-      playOptInUrl: "",
-      packageId: "",
+      packageId: "com.bladesapps.marquee",
       featured: false
     },
     {
@@ -159,8 +153,7 @@ window.BLADES_CONFIG = {
       accent: "#a855f7",
       badge: "Android App",
       platforms: ["Android Beta"],
-      playOptInUrl: "",
-      packageId: "",
+      packageId: "com.bladesapps.lucidpro",
       featured: false
     },
     {
@@ -168,13 +161,12 @@ window.BLADES_CONFIG = {
       title: "Lucent",
       tagline: "Minimalist Android utility",
       description:
-        "A lightweight, thoughtfully crafted Android app from Blades Apps. Join the closed test to try early builds.",
+        "A lightweight, thoughtfully crafted Android app from Blades Apps. Try early builds via Google Play closed testing.",
       category: "Utility",
       accent: "#14b8a6",
       badge: "Android App",
       platforms: ["Android Beta"],
-      playOptInUrl: "",
-      packageId: "",
+      packageId: "com.bladesapps.lucent",
       featured: false
     }
   ]

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#131826" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Chroma Slide — Tactile Color Block Puzzle</title>
+  <link rel="stylesheet" href="/games/chroma-slide/style.css?v=3" />
+</head>
+<body>
+  <div id="app">
+    <!-- ==================== HOME SCREEN ==================== -->
+    <section id="screen-home" class="screen active" aria-label="Home">
+      <header class="home-topbar">
+        <div class="stat-pill" id="home-coins-pill" title="Coins">
+          <span class="coin-dot"></span>
+          <span id="home-coins">150</span>
+        </div>
+        <div class="home-topbar-right">
+          <div class="stat-pill streak-pill hidden" id="home-streak-pill" title="Win Streak">
+            <span>🔥</span>
+            <span id="home-streak">0</span>
+          </div>
+          <button class="icon-btn" id="btn-open-settings" aria-label="Settings" title="Settings">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="home-center">
+        <!-- Glossy 4-Block Mosaic Logo -->
+        <div class="logo-mosaic" aria-hidden="true">
+          <div class="mosaic-tile tile-coral"></div>
+          <div class="mosaic-tile tile-cobalt"></div>
+          <div class="mosaic-tile tile-emerald"></div>
+          <div class="mosaic-tile tile-gold"></div>
+        </div>
+
+        <h1 class="brand-title">CHROMA SLIDE</h1>
+        <p class="brand-subtitle">Slide blocks into matching gates</p>
+
+        <!-- Progress Summary -->
+        <div class="progress-card">
+          <div class="progress-stat">
+            <span class="progress-val" id="home-stars">0</span>
+            <span class="progress-lbl">★ Stars</span>
+          </div>
+          <div class="progress-divider"></div>
+          <div class="progress-stat">
+            <span class="progress-val" id="home-progress-lvl">1 / 80</span>
+            <span class="progress-lbl">Unlocked</span>
+          </div>
+        </div>
+
+        <!-- Mode Toggle: Classic Timed vs Zen Mode -->
+        <div class="mode-toggle" role="radiogroup" aria-label="Game Mode">
+          <button class="mode-btn active" id="mode-classic" role="radio" aria-checked="true">
+            <span class="mode-icon">⏱</span>
+            <span>Classic Timed</span>
+          </button>
+          <button class="mode-btn" id="mode-zen" role="radio" aria-checked="false">
+            <span class="mode-icon">∞</span>
+            <span>Zen Mode</span>
+          </button>
+        </div>
+
+        <!-- Primary CTAs -->
+        <button class="btn-cta-primary" id="btn-play-current">
+          <span class="btn-cta-label">PLAY LEVEL <span id="home-play-lvl-num">1</span></span>
+          <span class="btn-cta-sub" id="home-play-lvl-name">First Slide</span>
+        </button>
+
+        <button class="btn-secondary-wide" id="btn-open-levels">
+          ALL 80 LEVELS
+        </button>
+      </main>
+
+      <footer class="home-footer">
+        <span>8 Chapters · 80 Puzzles · Blades Apps</span>
+      </footer>
+    </section>
+
+    <!-- ==================== LEVEL SELECT SCREEN ==================== -->
+    <section id="screen-levels" class="screen" aria-label="Level Select">
+      <header class="sub-topbar">
+        <button class="icon-btn" id="btn-levels-back" aria-label="Back to Home">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <div class="sub-topbar-title">
+          <h2>All 80 Levels</h2>
+          <span id="levels-star-summary">0 / 240 ★</span>
+        </div>
+        <div class="stat-pill">
+          <span class="coin-dot"></span>
+          <span id="levels-coins">150</span>
+        </div>
+      </header>
+
+      <div class="levels-scroll" id="levels-container"></div>
+    </section>
+
+    <!-- ==================== GAME SCREEN ==================== -->
+    <section id="screen-game" class="screen" aria-label="Game Board">
+      <header class="game-hud">
+        <button class="icon-btn" id="btn-game-back" aria-label="Back">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <div class="hud-level-info">
+          <div class="hud-level-row">
+            <span class="hud-level-num" id="hud-level-num">LVL 1</span>
+            <span class="hard-badge hidden" id="hud-hard-badge">HARD</span>
+          </div>
+          <div class="hud-level-name" id="hud-level-name">First Slide</div>
+        </div>
+
+        <div class="hud-right">
+          <div class="stat-pill compact">
+            <span class="coin-dot"></span>
+            <span id="hud-coins">150</span>
+          </div>
+          <button class="icon-btn" id="btn-game-restart" aria-label="Restart Level" title="Restart">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Timer / Zen Pill & Status Banner -->
+      <div class="game-subbar">
+        <div class="timer-pill" id="timer-pill">
+          <span class="timer-icon" id="timer-icon">⏱</span>
+          <span class="timer-text" id="timer-text">1:00</span>
+          <span class="freeze-badge hidden" id="freeze-badge">❄ 15s</span>
+        </div>
+        <div class="game-banner" id="game-banner">Slide each block into its matching colored gate!</div>
+      </div>
+
+      <!-- Canvas Board Container -->
+      <div class="board-stage" id="board-stage">
+        <canvas id="board-canvas"></canvas>
+      </div>
+
+      <!-- Bottom Booster Dock -->
+      <footer class="booster-dock" aria-label="Boosters">
+        <button class="booster-btn" id="booster-freeze" data-booster="FREEZE_TIME">
+          <span class="booster-icon">❄️</span>
+          <span class="booster-name">Freeze</span>
+          <span class="booster-badge" id="badge-freeze">3</span>
+        </button>
+        <button class="booster-btn" id="booster-hammer" data-booster="HAMMER">
+          <span class="booster-icon">🔨</span>
+          <span class="booster-name">Hammer</span>
+          <span class="booster-badge" id="badge-hammer">3</span>
+        </button>
+        <button class="booster-btn" id="booster-magnet" data-booster="COLOR_VACUUM">
+          <span class="booster-icon">🧲</span>
+          <span class="booster-name">Magnet</span>
+          <span class="booster-badge" id="badge-magnet">3</span>
+        </button>
+      </footer>
+    </section>
+
+    <!-- ==================== SETTINGS MODAL ==================== -->
+    <div class="modal-backdrop hidden" id="modal-settings" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="settings-title">Settings</h3>
+          <button class="icon-btn small" id="btn-close-settings" aria-label="Close">✕</button>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-name">Zen Mode</div>
+            <div class="setting-desc">No countdown timer — play at your own pace</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-zen" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-name">Sound Effects</div>
+            <div class="setting-desc">Tactile marimba pops, clicks & chimes</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-sound" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-name">Colorblind Symbols</div>
+            <div class="setting-desc">Show unique shapes (● ▲ ■ ★ ◆ ✚) on blocks & gates</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-colorblind" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <button class="btn-modal-primary" id="btn-settings-done">Done</button>
+      </div>
+    </div>
+
+    <!-- ==================== VICTORY MODAL ==================== -->
+    <div class="modal-backdrop hidden" id="modal-victory" role="dialog" aria-modal="true" aria-labelledby="victory-title">
+      <div class="modal-card center">
+        <div class="victory-tag" id="victory-tag">LEVEL CLEARED!</div>
+        <h3 id="victory-title">First Slide</h3>
+
+        <div class="victory-stars" id="victory-stars">
+          <span class="v-star">★</span>
+          <span class="v-star">★</span>
+          <span class="v-star">★</span>
+        </div>
+
+        <div class="victory-rewards">
+          <div class="reward-chip">
+            <span class="coin-dot"></span>
+            <span id="victory-coins">+25 Coins</span>
+          </div>
+          <div class="reward-chip hidden" id="victory-streak-chip">
+            <span>🔥</span>
+            <span id="victory-streak-text">Streak!</span>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn-modal-primary emerald" id="btn-victory-next">NEXT LEVEL →</button>
+          <div class="modal-actions-row">
+            <button class="btn-modal-ghost" id="btn-victory-replay">Replay</button>
+            <button class="btn-modal-ghost" id="btn-victory-levels">Levels</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TIME'S UP MODAL ==================== -->
+    <div class="modal-backdrop hidden" id="modal-timeup" role="dialog" aria-modal="true" aria-labelledby="timeup-title">
+      <div class="modal-card center">
+        <div class="timeup-icon">⏱</div>
+        <h3 id="timeup-title">Time's Up!</h3>
+        <p class="modal-sub">So close! Add 30 extra seconds or try again.</p>
+
+        <div class="modal-actions">
+          <button class="btn-modal-primary gold" id="btn-timeup-continue">+30s Continue (50 Coins)</button>
+          <button class="btn-modal-primary" id="btn-timeup-retry">Retry Level</button>
+          <button class="btn-modal-ghost" id="btn-timeup-zen">Switch to Zen Mode</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/games/chroma-slide/levels.js?v=3"></script>
+  <script src="/games/chroma-slide/game.js?v=3"></script>
+</body>
+</html>
