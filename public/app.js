@@ -2,6 +2,23 @@
   const cfg = window.BLADES_CONFIG || { games: [], apps: [] };
   const games = cfg.games || [];
   const apps = cfg.apps || [];
+  const allItems = [...games, ...apps];
+
+  let deferredInstallPrompt = null;
+  let lightboxImages = [];
+  let lightboxIndex = 0;
+
+  // Register PWA Service Worker for Android / Desktop "Install to Home Screen"
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    });
+  }
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+  });
 
   // Load Google AdSense automatically once adsensePublisherId is set
   function initAdSense() {
@@ -40,15 +57,69 @@
   }
 
   function buildCardHtml(item) {
-    const bannerStyle = `background: linear-gradient(135deg, ${item.accent}cc, #0f172a 90%);`;
+    const imgs = item.images || [];
+    const first = imgs[0];
+    const grad = `background: linear-gradient(135deg, ${item.accent}cc, #0f172a 92%);`;
+
+    let mediaHtml = "";
+    if (first) {
+      const fitClass = first.fit === "contain" ? "fit-contain" : "";
+      mediaHtml = `
+        <div class="card-media" style="${grad}" data-lightbox-item="${escapeAttr(item.id)}" data-lightbox-idx="0">
+          <img class="card-hero-img ${fitClass}" src="${escapeAttr(first.src)}" alt="${escapeAttr(first.alt || item.title)}" loading="lazy" />
+          <div class="card-media-overlay">
+            <span class="game-badge">${escapeHtml(item.badge)}</span>
+            <span class="game-genre">${escapeHtml(item.category || "")}</span>
+          </div>
+          <span class="zoom-hint">${imgs.length > 1 ? `1 / ${imgs.length} • Tap to zoom` : "Tap to zoom"}</span>
+        </div>
+      `;
+    } else {
+      mediaHtml = `
+        <div class="card-media" style="${grad}">
+          <div class="card-media-fallback">
+            <div class="fallback-letter">${escapeHtml((item.title || "B").charAt(0))}</div>
+            <div style="font-weight:700;font-size:1.05rem;">${escapeHtml(item.title)}</div>
+          </div>
+          <div class="card-media-overlay">
+            <span class="game-badge">${escapeHtml(item.badge)}</span>
+            <span class="game-genre">${escapeHtml(item.category || "")}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    let thumbsHtml = "";
+    if (imgs.length > 1) {
+      thumbsHtml = `
+        <div class="thumb-strip" data-thumb-strip="${escapeAttr(item.id)}">
+          ${imgs
+            .map(
+              (im, idx) => `
+            <button type="button" class="thumb-btn ${idx === 0 ? "active" : ""}" data-thumb-idx="${idx}" aria-label="Preview ${idx + 1}">
+              <img src="${escapeAttr(im.src)}" alt="${escapeAttr(im.alt || item.title)}" loading="lazy" />
+            </button>
+          `
+            )
+            .join("")}
+        </div>
+      `;
+    }
+
     const tags = (item.platforms || [])
       .map((p) => `<span class="tag">${escapeHtml(p)}</span>`)
       .join("");
 
-    const playBtn = item.webUrl
-      ? `<a class="btn btn-primary btn-sm" href="/play.html?game=${encodeURIComponent(item.id)}">Play Online (iPhone / Web)</a>`
+    const playRow = item.webUrl
+      ? `
+        <div class="action-row">
+          <a class="btn btn-primary btn-sm" href="/play.html?game=${encodeURIComponent(item.id)}">Play Now</a>
+          <a class="btn btn-install btn-sm" href="/play.html?game=${encodeURIComponent(item.id)}&install=1" title="Add ${escapeAttr(item.title)} to your phone Home Screen">+ Home Screen</a>
+        </div>
+      `
       : "";
 
+    const isAndroid = (item.platforms || []).some((p) => p.toLowerCase().includes("android"));
     const optInUrl =
       item.playOptInUrl ||
       (item.packageId ? `https://play.google.com/apps/testing/${encodeURIComponent(item.packageId)}` : "");
@@ -56,39 +127,76 @@
       ? `https://play.google.com/store/apps/details?id=${encodeURIComponent(item.packageId)}`
       : "";
 
-    const isAndroid = (item.platforms || []).some((p) => p.toLowerCase().includes("android"));
-    const optInBtn = optInUrl
-      ? `<a class="btn btn-secondary btn-sm" href="${escapeAttr(optInUrl)}" target="_blank" rel="noopener">Play Store Opt-In</a>`
-      : "";
-    const storeBtn = storeUrl
-      ? `<a class="btn btn-secondary btn-sm" href="${escapeAttr(storeUrl)}" target="_blank" rel="noopener">Open in Play Store</a>`
-      : isAndroid
-        ? `<a class="btn btn-secondary btn-sm" href="#testers" data-select-item="${escapeAttr(item.id)}">Request Beta Access</a>`
+    const androidRow =
+      optInUrl || storeUrl || isAndroid
+        ? `
+        <div class="action-row">
+          ${optInUrl ? `<a class="btn btn-secondary btn-sm" href="${escapeAttr(optInUrl)}" target="_blank" rel="noopener">Play Store Opt-In</a>` : ""}
+          ${storeUrl ? `<a class="btn btn-secondary btn-sm" href="${escapeAttr(storeUrl)}" target="_blank" rel="noopener">Play Store</a>` : ""}
+          ${!storeUrl && isAndroid ? `<a class="btn btn-secondary btn-sm" href="#testers" data-select-item="${escapeAttr(item.id)}">Request Beta Access</a>` : ""}
+        </div>
+      `
         : "";
 
     return `
-      <article class="game-card">
-        <div class="game-banner" style="${bannerStyle}">
-          <span class="game-badge">${escapeHtml(item.badge)}</span>
-          <span class="game-genre">${escapeHtml(item.category || "")}</span>
-        </div>
+      <article class="game-card" data-card-id="${escapeAttr(item.id)}">
+        ${mediaHtml}
+        ${thumbsHtml}
         <div class="game-body">
           <h3>${escapeHtml(item.title)}</h3>
           <div class="game-tagline">${escapeHtml(item.tagline)}</div>
           <p class="game-desc">${escapeHtml(item.description)}</p>
           <div class="platform-tags">${tags}</div>
           <div class="game-actions">
-            ${playBtn}
-            ${optInBtn}
-            ${storeBtn}
+            ${playRow}
+            ${androidRow}
           </div>
         </div>
       </article>
     `;
   }
 
-  function bindBetaSelectButtons(root) {
+  function bindCardInteractions(root) {
     if (!root) return;
+
+    // Thumbnail switcher on each card
+    root.querySelectorAll(".thumb-strip").forEach((strip) => {
+      const itemId = strip.getAttribute("data-thumb-strip");
+      const item = allItems.find((x) => x.id === itemId);
+      if (!item || !item.images) return;
+      const card = strip.closest(".game-card");
+      const media = card.querySelector(".card-media");
+      const heroImg = media.querySelector("img.card-hero-img");
+      const hint = media.querySelector(".zoom-hint");
+
+      strip.querySelectorAll(".thumb-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-thumb-idx") || 0);
+          const chosen = item.images[idx];
+          if (!chosen) return;
+          heroImg.src = chosen.src;
+          heroImg.alt = chosen.alt || item.title;
+          heroImg.classList.toggle("fit-contain", chosen.fit === "contain");
+          media.setAttribute("data-lightbox-idx", String(idx));
+          if (hint) hint.textContent = `${idx + 1} / ${item.images.length} • Tap to zoom`;
+          strip.querySelectorAll(".thumb-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+        });
+      });
+    });
+
+    // Click main image to open Lightbox
+    root.querySelectorAll("[data-lightbox-item]").forEach((media) => {
+      media.addEventListener("click", () => {
+        const itemId = media.getAttribute("data-lightbox-item");
+        const idx = Number(media.getAttribute("data-lightbox-idx") || 0);
+        const item = allItems.find((x) => x.id === itemId);
+        if (!item || !item.images || !item.images.length) return;
+        openLightbox(item.images, idx);
+      });
+    });
+
+    // Beta select buttons
     root.querySelectorAll("[data-select-item]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const id = btn.getAttribute("data-select-item");
@@ -100,7 +208,99 @@
     });
   }
 
-  // Render Games Grid
+  // Lightbox Modal
+  function openLightbox(images, startIndex) {
+    const modal = document.getElementById("lightbox-modal");
+    if (!modal) return;
+    lightboxImages = images;
+    lightboxIndex = Math.max(0, Math.min(startIndex || 0, images.length - 1));
+    updateLightboxView();
+    modal.classList.add("open");
+  }
+
+  function updateLightboxView() {
+    const imgEl = document.getElementById("lightbox-img");
+    const capEl = document.getElementById("lightbox-caption");
+    const prevBtn = document.getElementById("lightbox-prev");
+    const nextBtn = document.getElementById("lightbox-next");
+    const cur = lightboxImages[lightboxIndex];
+    if (!cur || !imgEl) return;
+    imgEl.src = cur.src;
+    imgEl.alt = cur.alt || "";
+    if (capEl) capEl.textContent = `${cur.alt || "Preview"} (${lightboxIndex + 1} / ${lightboxImages.length})`;
+    const multi = lightboxImages.length > 1;
+    if (prevBtn) prevBtn.style.visibility = multi ? "visible" : "hidden";
+    if (nextBtn) nextBtn.style.visibility = multi ? "visible" : "hidden";
+  }
+
+  function initModals() {
+    const lb = document.getElementById("lightbox-modal");
+    if (lb) {
+      document.getElementById("lightbox-close")?.addEventListener("click", () => lb.classList.remove("open"));
+      lb.addEventListener("click", (e) => {
+        if (e.target === lb) lb.classList.remove("open");
+      });
+      document.getElementById("lightbox-prev")?.addEventListener("click", () => {
+        lightboxIndex = (lightboxIndex - 1 + lightboxImages.length) % lightboxImages.length;
+        updateLightboxView();
+      });
+      document.getElementById("lightbox-next")?.addEventListener("click", () => {
+        lightboxIndex = (lightboxIndex + 1) % lightboxImages.length;
+        updateLightboxView();
+      });
+    }
+
+    const inst = document.getElementById("install-modal");
+    if (inst) {
+      document.getElementById("install-close")?.addEventListener("click", () => inst.classList.remove("open"));
+      inst.addEventListener("click", (e) => {
+        if (e.target === inst) inst.classList.remove("open");
+      });
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        lb?.classList.remove("open");
+        inst?.classList.remove("open");
+      } else if (lb?.classList.contains("open")) {
+        if (e.key === "ArrowLeft") {
+          lightboxIndex = (lightboxIndex - 1 + lightboxImages.length) % lightboxImages.length;
+          updateLightboxView();
+        } else if (e.key === "ArrowRight") {
+          lightboxIndex = (lightboxIndex + 1) % lightboxImages.length;
+          updateLightboxView();
+        }
+      }
+    });
+
+    // Wire all "Install to Home Screen" buttons
+    document.querySelectorAll("[data-install-trigger]").forEach((btn) => {
+      btn.addEventListener("click", () => triggerInstallFlow());
+    });
+  }
+
+  async function triggerInstallFlow(gameName) {
+    // On Android Chrome / Desktop Chrome / Edge where native prompt is available
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      try {
+        await deferredInstallPrompt.userChoice;
+      } catch (_) {}
+      deferredInstallPrompt = null;
+      return;
+    }
+
+    // On iPhone Safari or browsers without native beforeinstallprompt: open visual guide modal
+    const modal = document.getElementById("install-modal");
+    if (!modal) return;
+    const titleEl = document.getElementById("install-modal-title");
+    if (titleEl) {
+      titleEl.textContent = gameName ? `Add ${gameName} to Home Screen` : "Install Blades Apps to Home Screen";
+    }
+    modal.classList.add("open");
+  }
+
+  // Render Games & Apps
   function renderGames(filter) {
     const grid = document.getElementById("games-grid");
     if (!grid) return;
@@ -112,18 +312,16 @@
     });
 
     grid.innerHTML = filtered.map(buildCardHtml).join("");
-    bindBetaSelectButtons(grid);
+    bindCardInteractions(grid);
   }
 
-  // Render General Apps Grid
   function renderApps() {
     const grid = document.getElementById("apps-grid");
     if (!grid) return;
     grid.innerHTML = apps.map(buildCardHtml).join("");
-    bindBetaSelectButtons(grid);
+    bindCardInteractions(grid);
   }
 
-  // Filter buttons for Games
   function initFilters() {
     const buttons = document.querySelectorAll(".filter-btn");
     if (!buttons.length) return;
@@ -136,7 +334,6 @@
     });
   }
 
-  // Populate Android Closed Tester Checkboxes (Games + Apps)
   function initTesterForm() {
     const gamesBoxWrap = document.getElementById("tester-game-checks");
     const appsBoxWrap = document.getElementById("tester-app-checks");
@@ -265,7 +462,7 @@
     if (!frame) return;
 
     const params = new URLSearchParams(window.location.search);
-    const id = params.get("game") || "crease-lightning";
+    const id = params.get("game") || "timberland-rumble";
     const game = games.find((g) => g.id === id && g.webUrl) || games.find((g) => g.webUrl);
 
     if (!game) {
@@ -273,7 +470,11 @@
       return;
     }
 
-    document.title = `${game.title} — Play Online | ${cfg.studioName}`;
+    // Set page title & iOS Home Screen title to this specific game's name!
+    document.title = game.title;
+    const appleTitle = document.querySelector('meta[name="apple-mobile-web-app-title"]');
+    if (appleTitle) appleTitle.setAttribute("content", game.title);
+
     document.getElementById("player-title").textContent = game.title;
     const controlsEl = document.getElementById("player-controls");
     if (controlsEl) controlsEl.textContent = game.controls || "";
@@ -289,6 +490,16 @@
           wrap.webkitRequestFullscreen();
         }
       });
+    }
+
+    const playerInstallBtn = document.getElementById("player-install-btn");
+    if (playerInstallBtn) {
+      playerInstallBtn.addEventListener("click", () => triggerInstallFlow(game.title));
+    }
+
+    // If user clicked "+ Home Screen" from a game card, open the install prompt/guide automatically
+    if (params.get("install") === "1") {
+      setTimeout(() => triggerInstallFlow(game.title), 350);
     }
   }
 
@@ -315,6 +526,7 @@
     renderApps();
     initFilters();
     initTesterForm();
+    initModals();
     initPlayerPage();
     initAdSense();
   });

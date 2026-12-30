@@ -10,12 +10,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Blades Apps" />
   <link rel="manifest" href="/manifest.json" />
-  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="/icon.svg" />
+  <link rel="icon" href="/icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=7" />
+  <link rel="stylesheet" href="/styles.css?v=8" />
 </head>
 <body>
   <header class="site-header">
@@ -27,9 +27,9 @@
       <nav class="nav-links">
         <a href="#games">Games</a>
         <a href="#apps">Apps</a>
-        <a href="#testers">Android Testers</a>
-        <a href="/about.html">About</a>
-        <a href="/contact.html">Contact</a>
+        <a href="#testers">Testers</a>
+        <a class="hide-mobile" href="/about.html">About</a>
+        <button class="btn btn-install btn-sm" type="button" data-install-trigger>+ Home Screen</button>
       </nav>
     </div>
   </header>
@@ -40,14 +40,12 @@
         <div class="hero-pill">iPhone Web Games &bull; Android Games &amp; Apps &bull; Closed Testing</div>
         <h1>Indie games &amp; everyday apps built to run <span>anywhere</span>.</h1>
         <p>
-          Jump straight into HTML5 games on iPhone Safari or desktop, explore our Android apps,
-          or join our closed testing crew for early Google Play builds.
+          Play HTML5 games straight in iPhone Safari or desktop, install them to your Home Screen
+          like an app, or join our Android closed testing group for Google Play betas.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="/play.html?game=chroma-slide">Play Chroma Slide</a>
-          <a class="btn btn-primary" href="/play.html?game=strata">Play Strata</a>
-          <a class="btn btn-primary" href="/play.html?game=timberland-rumble">Play Timberland Rumble</a>
-          <a class="btn btn-primary" href="/play.html?game=crease-lightning">Play Crease Lightning</a>
+          <a class="btn btn-primary" href="#games">Play Online Games</a>
+          <button class="btn btn-install" type="button" data-install-trigger>Install to Home Screen</button>
           <a class="btn btn-secondary" href="#apps">Browse Apps</a>
           <a class="btn btn-secondary" href="#testers">Join Android Testing</a>
         </div>
@@ -64,7 +62,7 @@
         <div class="section-header">
           <div>
             <h2>Games</h2>
-            <p>Play browser-ready games on iPhone right now, or hop into Android closed testing.</p>
+            <p>Tap any screenshot to zoom, hit <strong>Play Now</strong> on iPhone or desktop, or tap <strong>+ Home Screen</strong> to add a game shortcut.</p>
           </div>
           <div class="filter-bar" role="tablist" aria-label="Filter games">
             <button class="filter-btn active" data-filter="all" type="button">All Games</button>
@@ -77,13 +75,13 @@
 
         <div class="ios-banner">
           <div>
-            <strong>Playing on iPhone?</strong>
+            <strong>Add Games to Your iPhone or Android Home Screen</strong>
             <p>
-              Tap the <strong>Share</strong> icon in Safari and choose <strong>Add to Home Screen</strong>
-              to launch Blades Apps games full-screen like an app — no App Store download required.
+              Tap <strong>+ Home Screen</strong> on any game card to save that game right to your Home Screen
+              for full-screen, one-tap launch — no App Store download needed.
             </p>
           </div>
-          <a class="btn btn-secondary btn-sm" href="/play.html?game=crease-lightning">Launch Web Player</a>
+          <button class="btn btn-install btn-sm" type="button" data-install-trigger>How to Install</button>
         </div>
       </div>
     </section>
@@ -93,7 +91,7 @@
         <div class="section-header">
           <div>
             <h2>Apps &amp; Utilities</h2>
-            <p>Non-game Android apps — already in our tester group? Tap <strong>Play Store Opt-In</strong> or <strong>Open in Play Store</strong> on any app to try it right away.</p>
+            <p>Non-game Android apps — already in our tester group? Tap <strong>Play Store Opt-In</strong> or <strong>Play Store</strong> on any app to try it right away.</p>
           </div>
         </div>
 
@@ -116,19 +114,19 @@
             <ol class="steps-list">
               <li>
                 <span class="step-num">1</span>
-                <span>Enter the <strong>Gmail / Google account</strong> you use on Google Play and pick the games or apps you want to try.</span>
+                <span>Click <strong>Join Blades Apps Tester Google Group</strong> below for instant access to all closed-testing games &amp; apps.</span>
               </li>
               <li>
                 <span class="step-num">2</span>
-                <span>We add your email to our Google Play Closed Testing list (or you can join our tester Google Group instantly).</span>
+                <span>Or submit your <strong>Google Play Gmail</strong> in the form so we can add you manually.</span>
               </li>
               <li>
                 <span class="step-num">3</span>
-                <span>Open the Google Play opt-in link on your Android device, install the beta, and keep it installed during the test window.</span>
+                <span>Tap <strong>Play Store Opt-In</strong> on any game or app card above to install the beta on your Android phone.</span>
               </li>
             </ol>
             <div style="margin-top: 20px;">
-              <a id="google-group-btn" class="btn btn-secondary" href="#" target="_blank" rel="noopener">
+              <a id="google-group-btn" class="btn btn-primary" href="#" target="_blank" rel="noopener">
                 Join Blades Apps Tester Google Group
               </a>
             </div>
@@ -194,8 +192,55 @@
     </div>
   </footer>
 
-  <script src="/games-config.js?v=7"></script>
-  <script src="/app.js?v=7"></script>
+  <!-- Screenshot Lightbox Modal -->
+  <div class="modal-backdrop" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Image preview">
+    <div class="lightbox-shell">
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+      <div class="lightbox-nav">
+        <button class="btn btn-secondary btn-sm" id="lightbox-prev" type="button">&larr; Prev</button>
+        <span id="lightbox-caption"></span>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-secondary btn-sm" id="lightbox-next" type="button">Next &rarr;</button>
+          <button class="btn btn-secondary btn-sm" id="lightbox-close" type="button">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Install to Home Screen Guide Modal (for iPhone Safari & browsers without native prompt) -->
+  <div class="modal-backdrop" id="install-modal" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="install-modal-title">Install Blades Apps to Home Screen</h3>
+        <button class="modal-close" id="install-close" type="button" aria-label="Close">&times;</button>
+      </div>
+      <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 14px;">
+        Add a full-screen shortcut directly to your phone's Home Screen in two quick taps:
+      </p>
+      <div class="install-step">
+        <div class="install-icon">1</div>
+        <div>
+          <strong>On iPhone / iPad (Safari):</strong> Tap the <strong>Share</strong> button
+          (square with an upward arrow) at the bottom of Safari, then tap <strong>Add to Home Screen</strong> &rarr; <strong>Add</strong>.
+        </div>
+      </div>
+      <div class="install-step">
+        <div class="install-icon">2</div>
+        <div>
+          <strong>On Android (Chrome):</strong> Tap the <strong>&#8942;</strong> menu in the top-right corner
+          and choose <strong>Add to Home screen</strong> or <strong>Install app</strong>.
+        </div>
+      </div>
+      <p style="color: var(--text-muted); font-size: 0.84rem; margin-top: 8px;">
+        Tip: Open any specific game and tap <strong>+ Home Screen</strong> in its top bar to pin that exact game to your Home Screen!
+      </p>
+    </div>
+  </div>
+
+  <script src="/games-config.js?v=8"></script>
+  <script src="/app.js?v=8"></script>
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>

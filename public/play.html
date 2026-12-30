@@ -7,19 +7,23 @@
   <meta name="theme-color" content="#080c15" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Blades Apps" />
   <link rel="manifest" href="/manifest.json" />
-  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="/icon.svg" />
+  <link rel="icon" href="/icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=5" />
+  <link rel="stylesheet" href="/styles.css?v=8" />
 </head>
 <body class="player-shell">
   <header class="player-topbar">
-    <a class="btn btn-secondary btn-sm" href="/">&larr; All Games</a>
+    <a class="btn btn-secondary btn-sm" href="/">&larr; Games</a>
     <strong id="player-title">Loading Game...</strong>
-    <button class="btn btn-secondary btn-sm" id="fullscreen-btn" type="button">Fullscreen</button>
+    <div class="player-topbar-actions">
+      <button class="btn btn-install btn-sm" id="player-install-btn" type="button">+ Home Screen</button>
+      <button class="btn btn-secondary btn-sm" id="fullscreen-btn" type="button">Fullscreen</button>
+    </div>
   </header>
 
   <div class="player-frame-wrap" id="player-frame-wrap">
@@ -39,7 +43,34 @@
     </div>
   </section>
 
-  <script src="/games-config.js?v=5"></script>
-  <script src="/app.js?v=5"></script>
+  <!-- Install to Home Screen Guide Modal -->
+  <div class="modal-backdrop" id="install-modal" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="install-modal-title">Add Game to Home Screen</h3>
+        <button class="modal-close" id="install-close" type="button" aria-label="Close">&times;</button>
+      </div>
+      <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 14px;">
+        Pin this game to your phone's Home Screen so it launches full-screen in one tap:
+      </p>
+      <div class="install-step">
+        <div class="install-icon">1</div>
+        <div>
+          <strong>On iPhone / iPad (Safari):</strong> Tap the <strong>Share</strong> icon
+          (square with upward arrow) at the bottom of Safari &rarr; tap <strong>Add to Home Screen</strong> &rarr; <strong>Add</strong>.
+        </div>
+      </div>
+      <div class="install-step">
+        <div class="install-icon">2</div>
+        <div>
+          <strong>On Android (Chrome):</strong> Tap the <strong>&#8942;</strong> menu in the top-right
+          &rarr; tap <strong>Add to Home screen</strong>.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/games-config.js?v=8"></script>
+  <script src="/app.js?v=8"></script>
 </body>
 </html>
