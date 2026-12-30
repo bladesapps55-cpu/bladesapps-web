@@ -15,7 +15,7 @@ window.BLADES_CONFIG = {
   // Paste your Google Group URL here (e.g. "https://groups.google.com/g/bladesapps-testers")
   // Set the group to "Anyone on the web can join" and attach it to your Closed Testing tracks
   // so testers get instant access to ALL games & apps with zero manual approval!
-  googleGroupUrl: "",
+  googleGroupUrl: "https://groups.google.com/g/bladesapps-testers",
 
   // Paste your Google AdSense Publisher ID when approved (e.g. "ca-pub-1234567890123456")
   // Also update public/ads.txt with the same publisher ID.
