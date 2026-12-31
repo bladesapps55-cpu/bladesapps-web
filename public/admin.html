@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Owner Dashboard — Blades Apps</title>
+  <link rel="icon" href="/icon-192.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=9" />
+  <style>
+    .dash-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .kpi-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .kpi-value {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-top: 4px;
+      color: var(--text);
+    }
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .panel-head h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.25rem;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 160px 1fr 120px;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+    }
+    .bar-track {
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #6366f1);
+      min-width: 4px;
+    }
+    .trend-bars {
+      display: grid;
+      grid-template-columns: repeat(14, 1fr);
+      gap: 6px;
+      align-items: end;
+      height: 130px;
+      padding-top: 12px;
+    }
+    .trend-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+    .trend-bar {
+      width: 100%;
+      max-width: 30px;
+      border-radius: 6px 6px 2px 2px;
+      background: linear-gradient(180deg, #38bdf8, #0284c7);
+      min-height: 3px;
+    }
+    .trend-label {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .data-table th,
+    .data-table td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .data-table th {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+    .auth-box {
+      max-width: 440px;
+      margin: 72px auto;
+      text-align: center;
+      padding: 32px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .hidden { display: none !important; }
+    @media (max-width: 640px) {
+      .bar-row { grid-template-columns: 110px 1fr 80px; font-size: 0.82rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">B</span>
+        <span>Blades Apps &bull; Private Stats</span>
+      </a>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span id="user-badge" style="font-size:0.84rem;color:var(--text-muted);"></span>
+        <button class="btn btn-secondary btn-sm hidden" id="refresh-btn" type="button">Refresh</button>
+        <button class="btn btn-secondary btn-sm hidden" id="signout-btn" type="button">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 28px; padding-bottom: 48px;">
+    <!-- Signed-out Gate -->
+    <section class="auth-box" id="auth-gate">
+      <h1 style="font-family:'Space Grotesk',sans-serif;font-size:1.6rem;margin-bottom:10px;">Owner Dashboard</h1>
+      <p style="color:var(--text-muted);font-size:0.94rem;margin-bottom:22px;">
+        Sign in with <strong>bladesapps55@gmail.com</strong> to view web game plays, device breakdowns, and Android closed tester signups.
+      </p>
+      <button class="btn btn-primary" id="signin-btn" type="button">Sign in with Google</button>
+      <div class="form-status" id="auth-error" style="margin-top:16px;"></div>
+    </section>
+
+    <!-- Private Dashboard Content -->
+    <section id="dashboard" class="hidden">
+      <div class="dash-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Total Web Plays</div>
+          <div class="kpi-value" id="kpi-total">0</div>
+          <div class="kpi-sub">All tracked launches</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Today</div>
+          <div class="kpi-value" id="kpi-today">0</div>
+          <div class="kpi-sub">Since midnight local</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Last 7 Days</div>
+          <div class="kpi-value" id="kpi-week">0</div>
+          <div class="kpi-sub">Rolling 7-day plays</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">iPhone / iPad</div>
+          <div class="kpi-value" id="kpi-ios">0</div>
+          <div class="kpi-sub" id="kpi-devices">0 Android &bull; 0 Desktop</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Tester Signups</div>
+          <div class="kpi-value" id="kpi-testers">0</div>
+          <div class="kpi-sub">Android closed testers</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Plays by Game</h2>
+          <span style="font-size:0.84rem;color:var(--text-muted);">Which web games are getting played most</span>
+        </div>
+        <div id="games-breakdown"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Daily Plays (Last 14 Days)</h2>
+        </div>
+        <div class="trend-bars" id="daily-trend"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Android Closed Tester Signups</h2>
+          <button class="btn btn-secondary btn-sm" id="copy-emails-btn" type="button">Copy All Emails</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Email</th>
+                <th>Name</th>
+                <th>Requested Games / Apps</th>
+                <th>Submitted</th>
+              </tr>
+            </thead>
+            <tbody id="testers-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Recent Game Plays (Latest 25)</h2>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Game</th>
+                <th>Device</th>
+                <th>Referrer</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody id="recent-plays-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/games-config.js?v=9"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getFirestore, collection, getDocs, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const OWNER_EMAIL = "bladesapps55@gmail.com";
+    const cfg = window.BLADES_CONFIG;
+    const app = initializeApp(cfg.firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ login_hint: OWNER_EMAIL });
+
+    const gameNames = Object.fromEntries((cfg.games || []).map((g) => [g.id, g.title]));
+    const gameColors = Object.fromEntries((cfg.games || []).map((g) => [g.id, g.accent || "#38bdf8"]));
+
+    const authGate = document.getElementById("auth-gate");
+    const dashboard = document.getElementById("dashboard");
+    const authErr = document.getElementById("auth-error");
+    const userBadge = document.getElementById("user-badge");
+    const signoutBtn = document.getElementById("signout-btn");
+    const refreshBtn = document.getElementById("refresh-btn");
+
+    let cachedTesterEmails = [];
+
+    document.getElementById("signin-btn").addEventListener("click", async () => {
+      authErr.className = "form-status";
+      authErr.textContent = "";
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        authErr.className = "form-status err";
+        authErr.textContent = err.message || "Sign-in failed. Make sure Google Sign-In is enabled in Firebase Authentication.";
+      }
+    });
+
+    signoutBtn.addEventListener("click", () => signOut(auth));
+    refreshBtn.addEventListener("click", () => loadStats());
+
+    document.getElementById("copy-emails-btn").addEventListener("click", async () => {
+      if (!cachedTesterEmails.length) return;
+      await navigator.clipboard.writeText(cachedTesterEmails.join(", "));
+      const btn = document.getElementById("copy-emails-btn");
+      btn.textContent = "Copied!";
+      setTimeout(() => (btn.textContent = "Copy All Emails"), 1800);
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        authGate.classList.remove("hidden");
+        dashboard.classList.add("hidden");
+        signoutBtn.classList.add("hidden");
+        refreshBtn.classList.add("hidden");
+        userBadge.textContent = "";
+        return;
+      }
+
+      if ((user.email || "").toLowerCase() !== OWNER_EMAIL) {
+        authErr.className = "form-status err";
+        authErr.textContent = `Access denied for ${user.email}. Sign in with ${OWNER_EMAIL}.`;
+        await signOut(auth);
+        return;
+      }
+
+      authGate.classList.add("hidden");
+      dashboard.classList.remove("hidden");
+      signoutBtn.classList.remove("hidden");
+      refreshBtn.classList.remove("hidden");
+      userBadge.textContent = user.email;
+      await loadStats();
+    });
+
+    async function loadStats() {
+      try {
+        const [playsSnap, testersSnap] = await Promise.all([
+          getDocs(query(collection(db, "game_plays"), orderBy("playedAt", "desc"), limit(2000))),
+          getDocs(query(collection(db, "closed_testers"), orderBy("createdAt", "desc"), limit(500)))
+        ]);
+
+        const plays = playsSnap.docs.map((d) => {
+          const v = d.data();
+          const dt = v.playedAt?.toDate ? v.playedAt.toDate() : new Date(v.playedAt || 0);
+          return { ...v, dt };
+        });
+
+        const testers = testersSnap.docs.map((d) => {
+          const v = d.data();
+          const dt = v.createdAt?.toDate ? v.createdAt.toDate() : new Date(v.createdAt || 0);
+          return { ...v, dt };
+        });
+
+        renderKpis(plays, testers);
+        renderGameBreakdown(plays);
+        renderDailyTrend(plays);
+        renderTesters(testers);
+        renderRecentPlays(plays);
+      } catch (err) {
+        console.error(err);
+        alert("Could not load Firestore stats: " + (err.message || err));
+      }
+    }
+
+    function renderKpis(plays, testers) {
+      const now = new Date();
+      const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const weekAgo = new Date(now.getTime() - 7 * 86400 * 1000);
+
+      let today = 0, week = 0, ios = 0, android = 0, desktop = 0;
+      for (const p of plays) {
+        if (p.dt >= startOfToday) today++;
+        if (p.dt >= weekAgo) week++;
+        if (p.device === "iPhone" || p.device === "iPad") ios++;
+        else if (p.device === "Android") android++;
+        else desktop++;
+      }
+
+      document.getElementById("kpi-total").textContent = plays.length;
+      document.getElementById("kpi-today").textContent = today;
+      document.getElementById("kpi-week").textContent = week;
+      document.getElementById("kpi-ios").textContent = ios;
+      document.getElementById("kpi-devices").textContent = `${android} Android • ${desktop} Desktop`;
+      document.getElementById("kpi-testers").textContent = testers.length;
+    }
+
+    function renderGameBreakdown(plays) {
+      const wrap = document.getElementById("games-breakdown");
+      const counts = {};
+      for (const g of cfg.games || []) {
+        if (g.webUrl) counts[g.id] = { total: 0, ios: 0 };
+      }
+      for (const p of plays) {
+        if (!counts[p.gameId]) counts[p.gameId] = { total: 0, ios: 0 };
+        counts[p.gameId].total++;
+        if (p.device === "iPhone" || p.device === "iPad") counts[p.gameId].ios++;
+      }
+
+      const sorted = Object.entries(counts).sort((a, b) => b[1].total - a[1].total);
+      const max = Math.max(1, ...sorted.map(([, v]) => v.total));
+
+      wrap.innerHTML = sorted
+        .map(([id, v]) => {
+          const pct = Math.round((v.total / max) * 100);
+          const color = gameColors[id] || "#38bdf8";
+          return `
+            <div class="bar-row">
+              <strong>${esc(gameNames[id] || id)}</strong>
+              <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${color};"></div></div>
+              <div style="text-align:right;color:var(--text-muted);">${v.total} plays (${v.ios} iOS)</div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function renderDailyTrend(plays) {
+      const wrap = document.getElementById("daily-trend");
+      const days = [];
+      const now = new Date();
+      for (let i = 13; i >= 0; i--) {
+        const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+        const key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+        days.push({ key, label: `${d.getMonth() + 1}/${d.getDate()}`, count: 0 });
+      }
+      const byKey = Object.fromEntries(days.map((d) => [d.key, d]));
+      for (const p of plays) {
+        const k = `${p.dt.getFullYear()}-${p.dt.getMonth()}-${p.dt.getDate()}`;
+        if (byKey[k]) byKey[k].count++;
+      }
+      const max = Math.max(1, ...days.map((d) => d.count));
+      wrap.innerHTML = days
+        .map((d) => {
+          const h = Math.max(4, Math.round((d.count / max) * 92));
+          return `
+            <div class="trend-col" title="${d.label}: ${d.count} plays">
+              <div style="font-size:0.7rem;color:#cbd5e1;">${d.count || ""}</div>
+              <div class="trend-bar" style="height:${h}px;"></div>
+              <div class="trend-label">${d.label}</div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function renderTesters(testers) {
+      const tbody = document.getElementById("testers-tbody");
+      cachedTesterEmails = [...new Set(testers.map((t) => t.email).filter(Boolean))];
+      if (!testers.length) {
+        tbody.innerHTML = `<tr><td colspan="4" style="color:var(--text-muted);">No form signups yet.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = testers
+        .map(
+          (t) => `
+          <tr>
+            <td><strong>${esc(t.email)}</strong></td>
+            <td>${esc(t.name || "—")}</td>
+            <td>${esc((t.games || []).join(", "))}</td>
+            <td style="color:var(--text-muted);">${t.dt.toLocaleString()}</td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    function renderRecentPlays(plays) {
+      const tbody = document.getElementById("recent-plays-tbody");
+      if (!plays.length) {
+        tbody.innerHTML = `<tr><td colspan="4" style="color:var(--text-muted);">No plays recorded yet — launch a game to see it appear live!</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = plays
+        .slice(0, 25)
+        .map(
+          (p) => `
+          <tr>
+            <td><strong>${esc(gameNames[p.gameId] || p.gameId)}</strong></td>
+            <td>${esc(p.device)}</td>
+            <td style="color:var(--text-muted);">${esc(p.referrer || "direct")}</td>
+            <td style="color:var(--text-muted);">${p.dt.toLocaleString()}</td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    function esc(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+  </script>
+</body>
+</html>

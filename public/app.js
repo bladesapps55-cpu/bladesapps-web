@@ -480,6 +480,9 @@
     if (controlsEl) controlsEl.textContent = game.controls || "";
     frame.src = game.webUrl;
 
+    // Record anonymous play event to Firestore for the private owner dashboard
+    logGamePlay(game.id);
+
     const fsBtn = document.getElementById("fullscreen-btn");
     if (fsBtn) {
       fsBtn.addEventListener("click", () => {
@@ -501,6 +504,45 @@
     if (params.get("install") === "1") {
       setTimeout(() => triggerInstallFlow(game.title), 350);
     }
+  }
+
+  function detectDevice() {
+    const ua = navigator.userAgent || "";
+    if (/iPhone/i.test(ua)) return "iPhone";
+    if (/iPad/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) return "iPad";
+    if (/Android/i.test(ua)) return "Android";
+    return "Desktop";
+  }
+
+  function logGamePlay(gameId) {
+    if (!cfg.firebaseConfig || !cfg.firebaseConfig.projectId || !gameId) return;
+    const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(
+      cfg.firebaseConfig.projectId
+    )}/databases/(default)/documents/game_plays?key=${encodeURIComponent(cfg.firebaseConfig.apiKey)}`;
+
+    let ref = "direct";
+    try {
+      if (document.referrer) {
+        ref = new URL(document.referrer).hostname.slice(0, 120) || "direct";
+      }
+    } catch (_) {}
+
+    const body = {
+      fields: {
+        gameId: { stringValue: String(gameId).toLowerCase().slice(0, 64) },
+        device: { stringValue: detectDevice() },
+        referrer: { stringValue: ref },
+        playedAt: { timestampValue: new Date().toISOString() },
+        source: { stringValue: "bladesapps-web" }
+      }
+    };
+
+    fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      keepalive: true
+    }).catch(() => {});
   }
 
   function showStatus(el, kind, msg) {

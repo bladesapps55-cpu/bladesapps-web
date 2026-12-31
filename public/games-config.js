@@ -16,6 +16,26 @@ window.BLADES_CONFIG = {
 
   games: [
     {
+      id: "apex-kart",
+      title: "Apex Kart: Grand Circuit",
+      tagline: "1–4 player split-screen arcade kart racer",
+      description:
+        "Drift for 3-tier Apex Fire boosts, ride Anti-Gravity walls, and race 12 characters across 4 Grand Circuit tracks — Sunbeam Harbor, Clockwork Conservatory, Magma Foundry, and Astral Ribbon.",
+      category: "Arcade Racing",
+      accent: "#f59e0b",
+      badge: "Playable Online",
+      platforms: ["iPhone / Web", "1–4P Split-Screen"],
+      webUrl: "/games/apex-kart/index.html",
+      controls: "Touch controls with Auto-Gas on iPhone/mobile; Desktop P1: WASD + Space Drift + E Item + Q Swap · P2: Arrows · Plug & Play Gamepads (1–4P).",
+      images: [
+        { src: "/media/apex-kart/astral_ribbon.jpg", alt: "Apex Kart — Astral Ribbon Zero-G Track" },
+        { src: "/media/apex-kart/clockwork_conservatory.jpg", alt: "Apex Kart — Clockwork Conservatory" },
+        { src: "/media/apex-kart/magma_foundry.jpg", alt: "Apex Kart — Magma Foundry" },
+        { src: "/media/apex-kart/karts_sheet.jpg", alt: "Apex Kart — Character & Kart Roster", fit: "contain" }
+      ],
+      featured: true
+    },
+    {
       id: "timberland-rumble",
       title: "Timberland Rumble",
       tagline: "Action-packed woodland platformer",
